@@ -1,5 +1,5 @@
 // Offline-first shell cache. Bump VERSION on each release.
-const VERSION = 'bc-v9';
+const VERSION = 'bc-v10';
 // Recorded pronunciations are immutable files, cached on first play (never precached: ~1,500 clips).
 const AUDIO = 'bc-audio-v1';
 const SHELL = ['app.html', 'css/app.css', 'js/main.js', 'js/data.js', 'js/store.js', 'js/entitlements.js', 'js/audio.js',

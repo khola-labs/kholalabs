@@ -195,7 +195,7 @@ function editCard(d, i) {
     </form>`;
   s.showModal();
   const mini = async () => { $('#mini', s).innerHTML = await cardHTML({ ...c, word: $('#word', s).value, translit: $('#translit', s).value, meaning: $('#meaning', s).value, emoji: $('#emoji', s).value }, d.lang); };
-  const voiceNote = () => { const w = $('#word', s).value.trim(); $('#voiceNote', s).textContent = !w ? '' : hasClip(d.lang, w) ? '🎙 Native-voice recording available' : 'Your own word: read by this phone’s voice'; };
+  const voiceNote = () => { const w = $('#word', s).value.trim(); $('#voiceNote', s).textContent = !w ? '' : hasClip(d.lang, w) ? '🎙 Clear audio available' : 'Your own word: read by this phone’s voice'; };
   mini(); voiceNote(); primeAudio(d.lang).then(voiceNote);
   ['word', 'translit', 'meaning', 'emoji'].forEach((k) => $('#' + k, s).addEventListener('input', mini));
   $('#word', s).addEventListener('input', voiceNote);
@@ -238,7 +238,7 @@ async function practice(id) {
     view.innerHTML = `
       <div class="bar"><a href="#/deck/${d.id}" class="back">‹ ${esc(d.title)}</a><span class="count">${i + 1} / ${d.cards.length}</span></div>
       <div class="practice ${flipped ? 'flipped' : ''}" id="pc" role="button" tabindex="0" aria-label="${flipped ? 'Card revealed. Tap to hide' : 'Tap to reveal the meaning'}">${await cardHTML(c, d.lang, { translit: flipped, english: flipped })}
-        <p class="tap">${flipped ? (recorded ? '<span class="voice-tag">🎙 Native-voice recording</span>' : '') : 'Tap to reveal'}</p></div>
+        <p class="tap">${flipped ? (recorded ? '<span class="voice-tag">🎙 Clear audio</span>' : '') : 'Tap to reveal'}</p></div>
       <div class="actions three">
         <button class="btn" id="prev" ${i === 0 ? 'disabled' : ''} aria-label="Previous card">‹ Prev</button>
         <button class="btn primary" id="say" aria-label="Say the word">🔊 Say it</button>
